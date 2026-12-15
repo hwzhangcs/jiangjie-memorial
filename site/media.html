@@ -1,0 +1,79 @@
+<details id="films">
+  <summary>馆内影像 · 5 段</summary>
+  <p>
+    原片来自四川大学江姐纪念馆线上馆，权利归各自权利人所有，不适用 MIT
+    许可。请先下载，再选择本地文件播放。
+  </p>
+  <div>
+    <a href="https://github.com/hwzhangcs/jiangjie-memorial/releases/download/media-v1/vd002.mp4"
+      >馆内展映 02 ↓</a
+    >
+    <a href="https://github.com/hwzhangcs/jiangjie-memorial/releases/download/media-v1/vd003.mp4"
+      >馆内展映 03 ↓</a
+    >
+    <a href="https://github.com/hwzhangcs/jiangjie-memorial/releases/download/media-v1/1.mp4"
+      >杨闇公 ↓</a
+    >
+    <a href="https://github.com/hwzhangcs/jiangjie-memorial/releases/download/media-v1/2.mp4"
+      >刘伯坚 ↓</a
+    >
+    <a href="https://github.com/hwzhangcs/jiangjie-memorial/releases/download/media-v1/3.mp4"
+      >林学逋 ↓</a
+    >
+  </div>
+  <input type="file" accept="video/mp4" aria-label="选择本地馆内影像" />
+  <video controls playsinline hidden></video>
+</details>
+<style>
+  #films {
+    margin: 0 5vw 32px;
+    padding: 16px 0;
+    border-top: 1px solid #cec9be;
+  }
+  #films summary {
+    cursor: pointer;
+    color: #883123;
+    font-weight: bold;
+  }
+  #films div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  #films a {
+    color: #883123;
+    text-decoration: underline;
+    background: none;
+    padding: 4px;
+    border: 0;
+  }
+  #films input {
+    display: block;
+    margin: 16px 0;
+    width: 100%;
+    max-width: 440px;
+    padding: 0;
+    background: none;
+  }
+  #films video {
+    width: min(960px, 100%);
+    max-height: 70vh;
+    background: black;
+  }
+</style>
+<script>
+  {
+    const films = document.querySelector('#films')
+    const player = films.querySelector('video')
+    films.querySelector('input').onchange = (event) => {
+      const file = event.target.files[0]
+      if (!file) return
+      if (player.src) URL.revokeObjectURL(player.src)
+      player.src = URL.createObjectURL(file)
+      player.hidden = false
+    }
+    films.ontoggle = () => {
+      if (!films.open) player.pause()
+    }
+  }
+</script>

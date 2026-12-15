@@ -1,0 +1,18 @@
+{
+  "name": "jiangjie-memorial",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node site/build.mjs",
+    "start": "npm run build && node site/serve.mjs",
+    "models": "node site/pack.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "meshoptimizer": "0.22.0",
+    "esbuild": "0.25.10",
+    "gltfpack": "0.25.0",
+    "sharp": "0.34.5"
+  }
+}

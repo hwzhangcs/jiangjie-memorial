@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" as="image" href="images/3.webp" />
+    <title>江姐在川大 · 江姐纪念馆数字档案</title>
+    <link rel="stylesheet" href="style.css?v=guide2" />
+  </head>
+  <body id="top">
+    <header>
+      <a class="brand" href="#top"><img src="assets/mark.svg" alt="" />江姐在川大<span>数字档案</span></a>
+      <button id="menuToggle" aria-expanded="false" aria-controls="mainNav">菜单 ☰</button>
+      <nav id="mainNav" aria-label="主导航">
+        <a href="#top">首页</a><a href="#years">求学年表</a><a href="#catalog">档案目录</a
+        ><a href="#reading">展文检索</a><a href="#spaces">三维展厅</a><a href="#project">关于项目</a>
+      </nav>
+    </header>
+    <section id="hero">
+      <div class="landscape"></div>
+      <div class="twig"></div>
+      <button id="spot" class="pin"><i></i><span></span></button>
+      <div class="copy">
+        <div class="kicker">四川大学　·　薪火“智”传</div>
+        <h1><img src="assets/title.png" alt="江姐在川大" /><span>薪火</span></h1>
+        <p>
+          1944 年，江竹筠以“江志炜”之名考入国立四川大学。<br />今天，女生院里的一尊立像，留住了她入学时的模样。
+        </p>
+        <button class="primary" onclick="detail(0)">阅读故事　⟶</button
+        ><button class="ghost" onclick="roam()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 6.5 12 1 22 6.5V17.5L12 23 2 17.5ZM2 6.5 12 12 22 6.5M12 12V23" /></svg
+          >自由漫步
+        </button>
+      </div>
+      <div class="foot">
+        <div id="stops" aria-label="切换导览场景"></div>
+        <a href="#catalog">查看档案　↗</a>
+      </div>
+    </section>
+    <section id="years" class="chapter">
+      <div class="heading">
+        <div class="kicker">国立四川大学 · 农学院</div>
+        <h2>在川大的两年</h2>
+      </div>
+      <div class="yearbook">
+        <div class="yearphoto"><img id="yearImage" alt="" /><span></span></div>
+        <div class="yearcopy">
+          <div id="yearTabs" aria-label="选择年份"></div>
+          <div id="yearText" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+    <main id="catalog">
+      <div class="line">
+        <h2><img src="assets/directory.png" alt="档案目录" /></h2>
+        <label
+          ><svg width="19" viewBox="0 0 22 22" stroke="currentColor" fill="none" stroke-width="1.6">
+            <circle cx="9" cy="9" r="7" />
+            <path d="M14 14L21 21" /></svg
+          ><input type="search" aria-label="检索档案" placeholder="搜索人名、地点或年份"
+        /></label>
+      </div>
+      <div class="line filters">
+        <div id="tabs"></div>
+        <small id="count"></small>
+      </div>
+      <div id="grid"></div>
+      <div class="pagefoot">
+        <button id="expandGrid"></button><button onclick="openSearch()">在展文中继续检索　↗</button>
+      </div>
+    </main>
+    <section id="reading" class="chapter">
+      <div class="heading">
+        <div class="kicker">展墙与院落</div>
+        <h2>展文检索</h2>
+      </div>
+      <label class="fullquery"
+        ><svg width="20" viewBox="0 0 22 22" stroke="currentColor" fill="none" stroke-width="1.6">
+          <circle cx="9" cy="9" r="7" />
+          <path d="M14 14L21 21" /></svg
+        ><input id="seek" type="search" aria-label="检索展文" placeholder="查找人名、地点或展文中的一句话"
+      /></label>
+      <div id="zones"></div>
+      <div id="results"></div>
+      <div class="pagefoot">
+        <small id="matches" role="status"></small>
+        <div id="pages"></div>
+      </div>
+    </section>
+    <section id="spaces" class="chapter">
+      <div class="heading">
+        <div class="kicker">望江校区 · 女生院旧址</div>
+        <div class="walkhead">
+          <h2>三维展厅</h2>
+          <button class="primary" onclick="roam()">自由漫步　↗</button>
+        </div>
+      </div>
+      <div class="tour">
+        <div class="plan">
+          <img loading="lazy" src="images/1.webp" alt="纪念馆院落鸟瞰模型" />
+          <div id="mapspots"></div>
+        </div>
+        <div id="routeList"></div>
+      </div>
+    </section>
+    <section id="project" class="chapter">
+      <div class="projectBox">
+        <div>
+          <div class="kicker">四川大学计算机学院　·　2024 级</div>
+          <h2>薪火“智”传</h2>
+        </div>
+        <div>
+          <p>
+            我们团支部获评了“江姐班”。班里的十二名同学共同参加了“薪火‘智’传”活动。从女生院的一尊立像出发，我们把江姐在川大的求学故事、展厅里的文字和三维重建的院落放进了这份数字档案。
+          </p>
+          <button onclick="about()">编目说明与资料来源　↗</button>
+        </div>
+      </div>
+    </section>
+    <footer>
+      薪火“智”传　 /　 四川大学计算机学院 2024 级团支部　 ·　 学生实践作品<a href="#top">回到首页　↑</a>
+    </footer>
+    <dialog aria-label="数字档案导览">
+      <button id="previous" onclick="goBack()">← 返回</button
+      ><button class="close" aria-label="关闭" onclick="modal.close()">×</button>
+      <div id="content"></div>
+    </dialog>
+    <script src="reader.js?v=guide2"></script>
+  </body>
+</html>

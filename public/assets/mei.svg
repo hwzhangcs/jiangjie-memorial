@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 208">
+<defs>
+<filter id="dry" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<g id="bud"><path fill="#a52b20" d="M0 0Q-14 -13 -4 -18Q5 -23 6 -12L3 0Z"/><path fill="#412922" d="M-7 -6L3 0L6 -7Q7 4 -1 4Z"/></g>
+<g id="bloom">
+<path id="petal" fill="#b12d25" fill-opacity=".89" d="M0 0C-12 1 -20 -25 -5 -26C12 -33 17 -9 0 0Z"/>
+<use href="#petal" transform="rotate(72) scale(.91)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(215) scale(1 .85)"/><use href="#petal" transform="rotate(284) scale(1.04)"/>
+<circle r="5" fill="#702719"/><path stroke="#fdd298" fill="none" d="M0 0L-12 -6M0 0L3 -12M0 0L10 -5M0 0L7 9M0 0L-5 11M0 0L-6 -10"/>
+<g fill="#ffdea2"><circle cx="-12" cy="-6" r="2"/><circle cx="3" cy="-12" r="2"/><circle cx="10" cy="-5" r="2"/><circle cx="7" cy="9" r="2"/><circle cx="-5" cy="11" r="2"/><circle cx="-6" cy="-10" r="2"/></g></g></defs>
+<g filter="url(#dry)">
+<g fill="#41362e"><path d="M-20 166L42 121L56 120L98 93L156 78L233 39L251 40L337 10L251 44L231 46L158 87L107 103L79 127L45 136L-10 188Z"/>
+<path d="M46 129L70 81L120 34L75 86L59 129ZM70 90L66 45L76 85ZM149 84L199 77L212 82L286 64L347 71L286 67L210 88L196 82L145 91ZM195 81L250 119L189 83ZM242 78L313 37L259 75ZM305 70L381 59L465 76L381 62L314 72ZM5 156L9 92L36 48L16 98L17 152Z"/>
+<path opacity=".54" d="M-5 180L105 112L71 150L19 181ZM119 101L180 65L205 24L176 71Z"/></g>
+<use href="#bloom" transform="translate(71 89) rotate(20) scale(.91)"/><use href="#bud" transform="translate(102 54) rotate(28) scale(.7)"/>
+<use href="#bloom" transform="translate(150 79) rotate(10) scale(1.09)"/><use href="#bloom" transform="translate(180 94) rotate(-17) scale(.73)"/>
+<use href="#bud" transform="translate(188 65) rotate(23)"/><use href="#bloom" transform="translate(250 43) rotate(12) scale(.63)"/>
+<use href="#bud" transform="translate(233 106) rotate(121) scale(.7)"/><use href="#bloom" transform="translate(305 70) scale(.8)"/>
+<use href="#bud" transform="translate(361 65) rotate(22) scale(.65)"/><use href="#bud" transform="translate(411 66) rotate(94) scale(.55)"/>
+<path fill="#b02e20" opacity=".77" d="M281 134Q307 129 298 143Q291 150 281 134M131 149Q151 140 146 154Q136 163 131 149M408 166Q426 175 410 184Q405 180 408 166"/>
+</g></svg>

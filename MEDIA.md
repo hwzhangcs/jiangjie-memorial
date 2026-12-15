@@ -13,3 +13,11 @@
 | 3.mp4 | 林学逋 | 36:20 |
 
 将五段原片和 SHA256SUMS 下载到同一目录，可用 `shasum -a 256 -c SHA256SUMS` 核对文件。
+
+## 模型和网页
+
+[下载深化 GLB、Blender 工程与静态网站](https://github.com/hwzhangcs/jiangjie-memorial/releases/tag/v1.0.0)
+
+项目经授权随模型和网页发布馆内展陈。原馆几何、展品、照片、字版、题字、展文、纹理以及由这些内容制作的网页资源，权利归各自权利人所有。代码的 MIT 许可不覆盖这些资料或本项目的模型文件。模型中的附加材质和照明环境有来自 Poly Haven 的 CC0 素材。Three.js 和 meshoptimizer 的许可文件随静态站点分发。
+
+三维空间依据线上馆、现场影像与校准资料重建。部分家具、植被、雕塑细节与遮挡区域为表现性补建。档案内容可参阅[四川大学新闻网](https://news.scu.edu.cn/info/1146/27352.htm)和[四川大学档案馆](https://archives.scu.edu.cn/info/1015/3604.htm)。本项目是学生实践作品，不能用作实测图纸或档案原件。
