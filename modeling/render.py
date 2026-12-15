@@ -6,7 +6,7 @@ import argparse, subprocess, time
 
 
 def prepare():
-    sc = setup(OUTPUT / "江姐纪念馆_深化.glb")
+    sc = setup(OUTPUT / "jiangjie.glb")
     sc.name = "江姐纪念馆 · 空间研究"
     sc.unit_settings.system = "METRIC"
     # Top-level assembly plus modelling subgroups. Retain the imported hierarchy.
@@ -71,21 +71,30 @@ def prepare():
 
 
 def note(sc):
-    t = bpy.data.texts.new("先读我 · 模型说明")
-    t.write("""四川大学江姐纪念馆 · 空间研究模型
-工作单位为米，Z 向上，+Y 从门楼指向院内。尺寸按原馆坐标和画面对位估算，不作测绘或施工依据。
-使用线上公开场景与原展陈、现场影像 及《走近江姐》9 段全景为参考。雕像、浮雕深度、植被、遮挡区域和部分家具为表现性补建。未进入的部分没有扩充虚构展览。
-01—14 为可单独隐藏、编辑的集合。08 包含两排屋架、吊顶、灯具和屋面。12 为示意环境。
-按整洁完好状态复原。门匾、门牌和曲面抱柱联为独立几何。
-两厅有 157 块独立字版，J 和 Y 编号与读展资源相对应。原馆越界残片 J90 仅归档。
-相机 01 和 21 用于轴测总览。使用时隐藏 12，打开“轴测图用纸”的渲染开关。21 另隐藏 08 和乔木。默认 03 号相机位于庭院。
-灯光和相机在视图中隐藏以利编辑，已开启渲染。纹理和照明环境均已打包。建议 Cycles，已保存 CPU 兼容模式，可在本机改为 GPU。
-原馆展品、展文、贴图和影像等权利归各自权利人所有，不适用代码的 MIT 许可。附加材质来源 Poly Haven，CC0。详见项目根目录说明。""")
+    t = bpy.data.texts.new("README - Scene Guide")
+    t.write("""Jiangjie Memorial at Sichuan University
+
+The scene uses metres with Z up. Positive Y points into the courtyard.
+This interpretive reconstruction uses the online museum, field imagery and panorama references.
+Dimensions are estimates. Do not use this model for surveying or construction.
+
+Collections 01 to 14 are independently editable. Collection 08 includes roofs, ceiling panels
+and fixtures. Collection 12 represents the surroundings. Exhibit labels remain in Chinese.
+The two halls contain 157 separate exhibit panels. The J and Y IDs match the exhibit index.
+
+Camera 03 faces the courtyard statue. For axonometric views 01 and 21, hide collection 12
+and enable the paper backdrop for rendering. For view 21, also hide 08 and the tall trees.
+Lights and cameras are hidden in the viewport. Textures and environment lighting are packed.
+The default Cycles configuration uses the CPU.
+
+The rights holders retain their rights to the original exhibits and media. See MEDIA.md.
+""")
+
 
 
 def store(sc, args):
     config(sc, 2160, 1296, 40, "CPU", 97)
-    sc.render.filepath = "//渲染/庭院"
+    sc.render.filepath = "//renders/courtyard"
     sc.render.use_persistent_data = False
     bpy.ops.file.pack_all()
     for image in bpy.data.images:
@@ -94,7 +103,7 @@ def store(sc, args):
             for packed in image.packed_files:
                 packed.filepath = image.filepath_raw
     note(sc)
-    path = OUTPUT / "江姐纪念馆.blend"
+    path = OUTPUT / "jiangjie.blend"
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True, relative_remap=False)
     print("Packed authoring file:", path, path.stat().st_size, "bytes", flush=True)

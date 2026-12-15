@@ -9,13 +9,13 @@ from PIL import Image, ImageDraw, ImageFont
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "读展资源"
-PRINT = DATA / "重排字版"
+DATA = ROOT / "exhibits"
+PRINT = DATA / "typeset-panels"
 PRINT.mkdir(exist_ok=True)
 
 
 def people():
-    d = ROOT / "线上馆原始素材/site/martyrDetail"
+    d = ROOT / "museum-assets/site/martyrDetail"
     src = sorted([p for p in d.iterdir() if p.name.isdigit()], key=lambda p: int(p.name))
     # Paths preserve the 67-name wall order, including a missing file 36.
     # The 66 records have their own compact identifiers in the JSON payload.
@@ -38,7 +38,7 @@ def label_index(complete=True):
     names = people()
     rows = register(names)
     trans = {}
-    for line in (DATA / "逐版校读.txt").read_text().splitlines():
+    for line in (DATA / "transcriptions.txt").read_text().splitlines():
         if not line.strip() or line.startswith("#"):
             continue
         code, title, *more = line.split("|")
@@ -50,7 +50,7 @@ def label_index(complete=True):
             note = "依原墙面排列，共 67 人。原馆另附 66 份人物资料，江竹筠生平见江姐纪念展厅。"
         trans[code] = (title, body or title, note)
     result = []
-    for a in json.loads((DATA / "字版索引.json").read_text()):
+    for a in json.loads((DATA / "panels.json").read_text()):
         k = a["id"]
         if k == "J90":
             continue
@@ -70,7 +70,7 @@ def label_index(complete=True):
                 normal=a["normal"],
                 size=a["size"],
                 pixels=a["pixels"],
-                original="读展资源/原字版/" + k + ".png",
+                original="exhibits/original-panels/" + k + ".png",
                 source=a["source"],
                 state=a["state"],
                 profiles=linked,
@@ -152,4 +152,4 @@ if __name__ == "__main__":
         print_names()
     entries = label_index("--partial" not in sys.argv)
     if "--partial" not in sys.argv:
-        (DATA / "阅读索引.json").write_text(json.dumps(entries, ensure_ascii=False, indent=1))
+        (DATA / "reading-index.json").write_text(json.dumps(entries, ensure_ascii=False, indent=1))

@@ -11,11 +11,11 @@ from read_panels import label_index, people
 from inscriptions import OATHS, PLAQUE_LINES
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL = ROOT / "深化模型/江姐纪念馆_轻量.glb"
-DATA = ROOT / "读展资源"
-NAV = ROOT / "实拍校准"
-VIEWS = json.loads((NAV / "导览点.json").read_text())
-nav = json.loads((NAV / "漫游范围.json").read_text())
+MODEL = ROOT / "models/jiangjie-light.glb"
+DATA = ROOT / "exhibits"
+NAV = ROOT / "calibration"
+VIEWS = json.loads((NAV / "shots.json").read_text())
+nav = json.loads((NAV / "walk.json").read_text())
 walk = np.zeros((nav["h"], nav["w"]), bool)
 for y, row in enumerate(nav["rows"].split(";")):
     if row:
@@ -307,5 +307,5 @@ if __name__ == "__main__":
         "total",
         len(results),
     )
-    (ROOT / "核验/字版定位.json").write_text(json.dumps(results, ensure_ascii=False, indent=1))
-    (DATA / "阅读索引.json").write_text(json.dumps(items, ensure_ascii=False, indent=1))
+    (ROOT / "validation/panel-positions.json").write_text(json.dumps(results, ensure_ascii=False, indent=1))
+    (DATA / "reading-index.json").write_text(json.dumps(items, ensure_ascii=False, indent=1))

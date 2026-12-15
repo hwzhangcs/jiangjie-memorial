@@ -520,7 +520,7 @@ canvas {
   }
 }
 
-/* 红梅主题 */
+/* Red plum blossom theme */
 :root {
   --paper: #f5f0e5;
   --red: #9c2e23;
@@ -1098,7 +1098,7 @@ h1 img {
   }
 }
 
-/* 场景导览 */
+/* Scene navigation */
 #stops {
   display: flex;
   gap: 2.3vw;

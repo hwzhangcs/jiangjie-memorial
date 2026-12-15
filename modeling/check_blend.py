@@ -4,7 +4,7 @@ from meshlib import *
 import bpy
 from views import getviews
 
-bpy.ops.wm.open_mainfile(filepath=str(OUTPUT / "江姐纪念馆.blend"), load_ui=False, use_scripts=False)
+bpy.ops.wm.open_mainfile(filepath=str(OUTPUT / "jiangjie.blend"), load_ui=False, use_scripts=False)
 sc = bpy.context.scene
 report = dict(
     meshes=sum(o.type == "MESH" for o in sc.objects),
@@ -35,7 +35,7 @@ for o in sc.objects:
     if not o.data.polygons[:] or any(not m for m in o.data.materials):
         report["traces"].append(o.name)
 # Compare to this revision's GLB, rather than a fixed obsolete atlas count.
-with (OUTPUT / "江姐纪念馆_深化.glb").open("rb") as gl:
+with (OUTPUT / "jiangjie.glb").open("rb") as gl:
     gl.seek(12)
     n, kind = struct.unpack("<2I", gl.read(8))
     doc = json.loads(gl.read(n))
@@ -51,7 +51,7 @@ report["ok"] = (
     and report["meshes"] == report["expectedMeshes"]
 )
 print(json.dumps(report, ensure_ascii=False))
-(ROOT / "核验").mkdir(exist_ok=True)
-(ROOT / "核验/Blender工程检查.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
+(ROOT / "validation").mkdir(exist_ok=True)
+(ROOT / "validation/blender-check.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
 if not report["ok"]:
     sys.exit(1)

@@ -1,43 +1,55 @@
-# 江姐在川大
+# Jiangjie Memorial at Sichuan University
 
-四川大学江姐纪念馆的三维重建与数字档案。沿庭院走进江姐纪念展厅、川大英烈事迹展厅与女生寝室，也可以检索展文，直接跳到展板前。
+Explore the courtyard, exhibition halls and former student dormitory associated with Jiang Zhujun (Jiangjie). The Chinese-language archive connects 12 stories with a student timeline, 171 searchable exhibit records and 46 viewpoints. Select a record to move directly to its location in the 3D reconstruction.
 
-[Blender 工程](https://github.com/hwzhangcs/jiangjie-memorial/releases/download/v1.0.0/jiangjie.blend) · [深化 GLB](https://github.com/hwzhangcs/jiangjie-memorial/releases/download/v1.0.0/jiangjie.glb) · [完整静态网页](https://github.com/hwzhangcs/jiangjie-memorial/releases/download/v1.0.0/site.zip) · [五段馆内影像](https://github.com/hwzhangcs/jiangjie-memorial/releases/tag/media-v1)
+[Blender project](https://github.com/hwzhangcs/jiangjie-memorial/releases/download/v1.0.0/jiangjie.blend) · [Full GLB](https://github.com/hwzhangcs/jiangjie-memorial/releases/download/v1.0.0/jiangjie.glb) · [Static website](https://github.com/hwzhangcs/jiangjie-memorial/releases/download/v1.0.0/site.zip) · [Five museum films](https://github.com/hwzhangcs/jiangjie-memorial/releases/tag/media-v1)
 
-![从纪念馆庭院看江姐立像与展厅](public/images/3.webp)
+![The courtyard statue and exhibition hall](public/images/3.webp)
 
-## 查看和编辑
+## Run the website
 
-- **编辑模型**　用 Blender 4.5 打开 `jiangjie.blend`。14 组场景可以独立显隐，含 46 个相机、108 盏灯、157 块独立展板和 102 个已打包图像资源。默认相机为 03 院中立像。
-- **导入其他软件**　使用 `jiangjie.glb`。深化模型有 2,161,301 个三角面。网页将同一模型按区域拆成十组，按需加载，共享压缩纹理。
-- **浏览网页**　解压 `site.zip`，在含有 `index.html` 的目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，打开 <http://127.0.0.1:8000/>。漫步时用 WASD 或方向键行走，拖动转向。手机支持摇杆操作。
-- **观看影像**　在页面底部展开「馆内影像」，下载原片并选择本地文件播放。视频独立分发。
-
-## 从源码运行
-
-需要 Node.js 22 或更高版本。仓库已包含完整网页需要的模型分块、导览图和展文，运行网站无需安装 Blender。
+Use Node.js 22 or later. The repository includes the model sections, images and exhibit data. No Blender installation is required to run the tour.
 
 ```sh
 npm ci
 npm start
 ```
 
-打开 <http://127.0.0.1:4173/>。`npm run build` 生成可独立部署的 `dist/`。
+Open <http://127.0.0.1:4173/>. Select **自由漫步** to walk with WASD or the arrow keys. Drag to turn, or use the on-screen joystick on mobile. Open **馆内影像** near the bottom of the page to download a film and play it from a local file.
 
-| 目录 | 内容 |
+Run `npm run build` to produce a deployable `dist/` folder. To view the prebuilt website, extract `site.zip`, run the following command beside `index.html`, then open <http://127.0.0.1:8000/>.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+## Edit the reconstruction
+
+Open `jiangjie.blend` in Blender 4.5 to edit 14 scene collections. The file contains 46 cameras, 108 lights, 157 individual exhibit panels and 102 packed images. Camera 03 looks toward the statue. Camera 01 gives an overview, and camera 21 is intended for a cutaway.
+
+For other 3D tools, use `jiangjie.glb`. The web build splits its 2,161,301 triangles into ten sections and shares compressed textures across them. To regenerate those sections, place the downloaded file at `release/jiangjie.glb` and run the following commands. Keep the original numbered group hierarchy when editing.
+
+```sh
+npm run models
+npm run build
+```
+
+## Source guide
+
+| Directory | Purpose |
 | --- | --- |
-| [建模](建模/) | [场景组合](建模/build.py)、[网格与 GLB 导出](建模/meshlib.py)、[建筑](建模/halls.py)、[雕像](建模/statue.py)、[室内](建模/interior.py)、[灯光与相机](建模/render.py) |
-| [工具](工具/) | 模型转换、展板整理与阅读机位计算 |
-| [site](site/) | 网页、档案检索、Three.js 分区加载、自由漫步与构建脚本 |
-| [data](data/) | 46 个视角、171 条展文、漫游范围、模型清单与 Blender 检查结果 |
-| [public](public/) | 网页需要的 GLB 分块、贴图、展板和预览图 |
+| [modeling](modeling/) | [Scene assembly](modeling/build.py), [mesh export](modeling/meshlib.py), [architecture](modeling/halls.py), [sculpture](modeling/statue.py), [interiors](modeling/interior.py) and [Blender rendering](modeling/render.py) |
+| [tools](tools/) | Source conversion, panel extraction and camera placement |
+| [site](site/) | Archive interface, search, Three.js rendering, movement controls and build scripts |
+| [data](data/) | Camera positions, exhibit records, walkable areas and model validation reports |
+| [public](public/) | Web-ready model sections, textures, panel images and previews |
 
-### 重新打包模型
+The Python scripts work in metres with Z up and export glTF with Y up. Rebuilding from raw inputs requires [Python dependencies](requirements.txt), source OBJ files in `source-models/OBJ/`, textures in `modeling/textures/`, panel data in `exhibits/` and suitable Chinese fonts. These production inputs are separate from the public repository. With those inputs available, `python modeling/build.py` generates `models/jiangjie.glb`. The Blender scripts also require Blender's Python environment.
 
-将下载的深化 GLB 放在 `release/jiangjie.glb`，运行 `npm run models`，再运行 `npm run build`。分区依赖原有场景层级与组名。建模单位为米，Z 轴向上，导出 glTF 时转为 Y 轴向上。
+The current Python source includes additional side-door hardware. Building from the production inputs yields 2,166,365 triangles. To package this variant without replacing the original release file, run `npm run models -- models/jiangjie.glb` followed by `npm run build`. Both commands update local website assets. Run `npm run models` with the original release GLB and rebuild to restore the published layout.
 
-[Python 建模脚本](建模/build.py)保留了原始制作流程，依赖见 [requirements.txt](requirements.txt)。从头构建还需本地 OBJ、制作材质、中文字体和原始展陈字版，这些中间素材未随仓库分发。修改现有模型可直接使用已打包的 Blender 工程。
+Chinese text is preserved for the visitor interface, historical records and scene labels used to locate exhibits.
 
-## 许可
+## Rights and scope
 
-项目代码按 [MIT](LICENSE) 发布。模型、网页展陈资料和视频另见[来源与权利说明](MEDIA.md)。本项目为学生实践作品，空间尺寸为估算。
+The [MIT license](LICENSE) covers the code. See [media and model rights](MEDIA.md) for the exhibits, films, textures and 3D files. This student reconstruction uses estimated dimensions and is unsuitable for surveying or construction.

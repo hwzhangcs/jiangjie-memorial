@@ -20,7 +20,7 @@ def lightbox(s, x, y, z, aim):
 
 def cast_panels(s, p, m, light):
     # Extract and orient the four faces from each atlas independently.
-    image = stories.assets() / ("铸铝画芯1.jpg" if p.name == "qianghua03" else "铸铝画芯2.jpg")
+    image = stories.assets() / ("aluminium-panel-1.jpg" if p.name == "qianghua03" else "aluminium-panel-2.jpg")
     mat = s.mat("铸铝·" + p.name, "fcfaf5", image, rough=0.597, metal=0.406, emit=0.077)
     s.mat("侧铝", "a29e94", rough=0.67, metal=0.535)
     grey = np.array(Image.open(m["tex"]).convert("L"), dtype="f") / 255
@@ -109,7 +109,7 @@ def figure(s, p, light):
 def laundry(s, light):
     # Key features traced on the atlas at width 688. Heights progress from the
     # wall to the drapery, figures, then forward to the wash bowl.
-    m = s.mat("旧照山墙", tex=TEX / "山墙场景.jpg", rough=0.88, emit=0.156)
+    m = s.mat("旧照山墙", tex=TEX / "gable-scene.jpg", rough=0.88, emit=0.156)
     masks = [
         (0.147, [(19, 387), (42, 379), (58, 385), (81, 388), (105, 394), (104, 422), (55, 438), (29, 427)]),
         (
@@ -240,7 +240,7 @@ def laundry(s, light):
         v = np.minimum(1, d / 23) ** 0.61
         h = np.maximum(h, np.where(d > 0.2, level * (0.45 + 0.55 * v), 0))
     h = gaussian_filter(h, 2.05)
-    lum = np.asarray(Image.open(TEX / "山墙场景.jpg").convert("L").resize((688, 688)), dtype="f") / 255.0
+    lum = np.asarray(Image.open(TEX / "gable-scene.jpg").convert("L").resize((688, 688)), dtype="f") / 255.0
     h += np.minimum(1, h * 26) * (0.048 * (lum - gaussian_filter(lum, 4.2)))
     # Common sampling avoids cracks. The flat top and lower edge use fewer rows.
     u, v = np.meshgrid(
@@ -358,7 +358,7 @@ def exhibits(s, pcs, mats, light=False):
             figure(s, p, light)
         elif tag == "diaosuqiang":
             s.set("06 院中展陈/雕像")
-            m = s.mat("腐刻铝板 · 校史影像", tex=TEX / "校史影壁.jpg", rough=0.689, metal=0.265, emit=0.133)
+            m = s.mat("腐刻铝板 · 校史影像", tex=TEX / "history-screen.jpg", rough=0.689, metal=0.265, emit=0.133)
             p.emit(s, m, "校史影壁", (0, -0.044, 0))
             for x in [-2.212, 2.323]:
                 s.box("压边", "黛砖", (x, 10.543, 2.248), (0.024, 0.055, 3.636))

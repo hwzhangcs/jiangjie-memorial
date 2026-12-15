@@ -40,7 +40,7 @@ def render(i):
     sc.view_settings.view_transform = "Standard"
     sc.render.image_settings.file_format = "JPEG"
     sc.render.image_settings.quality = 94
-    sc.render.filepath = str(SRC / "预览" / f"{i}.jpg")
+    sc.render.filepath = str(SRC / "previews" / f"{i}.jpg")
     bpy.ops.render.render(write_still=True)
 
 

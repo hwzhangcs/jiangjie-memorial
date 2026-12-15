@@ -12,8 +12,8 @@ from inscriptions import glyphs, surface_letters
 from forms import local, facade
 from source import source
 
-DATA = ROOT / "读展资源" / "院落图版"
-PLATE = TEX / "浮雕题记"
+DATA = ROOT / "exhibits" / "courtyard-panels"
+PLATE = TEX / "relief-inscriptions"
 STORY = [
     (
         "女声社会员选举获胜",
@@ -124,7 +124,7 @@ def archive():
         if i in (3, 7):
             image = image.transpose(Image.Transpose.ROTATE_270)
         image.crop(box).save(DATA / f"F{i + 1:02}.png")
-        image.save(DATA / f"F{i + 1:02}_全幅.png")
+        image.save(DATA / f"F{i + 1:02}-full.png")
         # Work separately on each original face. Casts 04 and 08 are
         # packed sideways, with dissimilar lighting to the other six.
         a, b, c, d = crop
@@ -146,9 +146,9 @@ def archive():
         a = cv2.resize(a, (roi.shape[1] * 5, roi.shape[0] * 5), interpolation=cv2.INTER_CUBIC)
         a = np.clip(0.5 + (a - 0.504) * 1.34, 0, 1) ** 0.95
         data = (1 - a[:, :, None]) * np.array([223, 219, 211]) + a[:, :, None] * np.array([45, 45, 43])
-        Image.fromarray(lit(data)).save(PLATE / f"铭文{i + 1:02}.png", compress_level=7)
+        Image.fromarray(lit(data)).save(PLATE / f"inscription-{i + 1:02}.png", compress_level=7)
     for i, a in enumerate(atlas, 1):
-        Image.fromarray(lit(a)).convert("RGB").save(PLATE / f"铸铝画芯{i}.jpg", quality=98, subsampling=0)
+        Image.fromarray(lit(a)).convert("RGB").save(PLATE / f"aluminium-panel-{i}.jpg", quality=98, subsampling=0)
     src = original_asset("Object016VRayCompleteMap.jpg")
     im = Image.open(src).convert("RGB")
     for i, (_, _, box, _) in enumerate(PAPERS, 1):
@@ -165,12 +165,12 @@ def archive():
         adjusted = np.maximum(18, 200 - 177 * np.clip(ink / high, 0, 1.1))
         rgb = adjusted[:, :, None] * np.array([1.03, 0.993, 0.945])
         new[y:y1, x:x1] = rgb * 0.83 + v * 0.17
-    Image.fromarray(lit(new)).save(PLATE / "读书会报刊.png", compress_level=7)
+    Image.fromarray(lit(new)).save(PLATE / "reading-group-newspapers.png", compress_level=7)
 
 
 @lru_cache(None)
 def assets():
-    if not (PLATE / "读书会报刊.png").exists():
+    if not (PLATE / "reading-group-newspapers.png").exists():
         archive()
     return PLATE
 
@@ -188,7 +188,7 @@ def inset(s, i, w, h, light):
     ink = s.mat(
         f"浮雕原字 {i + 1:02}",
         "ffffff",
-        assets() / f"铭文{i + 1:02}.png",
+        assets() / f"inscription-{i + 1:02}.png",
         rough=0.667,
         metal=0.165,
         emit=0.117,

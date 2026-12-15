@@ -20,7 +20,7 @@ function binary(d, bin) {
   const a = Buffer.from(new Uint32Array([0x46546c67, 2, n + 28 + bin.length, n, 0x4e4f534a]).buffer)
   return Buffer.concat([a, h, pad, Buffer.from(new Uint32Array([bin.length, 0x004e4942]).buffer), bin])
 }
-const [original, raw, source] = open('release/jiangjie.glb')
+const [original, raw, source] = open(process.argv[2] || 'release/jiangjie.glb')
 const groups = {
   court: [1, 6, 9, 10],
   walls: [2, 3],
@@ -33,7 +33,7 @@ const groups = {
   heroes: [13],
   dorm: [14],
 }
-const report = { source, parts: {} },
+const report = { source, triangles: 0, parts: {} },
   cache = new Map()
 let sum = 0
 for (const [key, ids] of Object.entries(groups)) {
@@ -127,6 +127,7 @@ if (
     .reduce((n, p) => n + original.accessors[p.indices].count / 3, 0)
 )
   throw Error('Triangle count mismatch')
+report.triangles = sum
 fs.writeFileSync('data/models.json', JSON.stringify(report, null, 2))
 fs.unlinkSync(`.work/site/${process.pid}-raw.glb`)
 fs.unlinkSync(`.work/site/${process.pid}-packed.glb`)

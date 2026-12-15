@@ -77,7 +77,7 @@ def text3d(s, name, m, txt, c, size, pitch=1.1, vertical=False, depth=0.002):
 
 def traced_title(s, y, z, width, height):
     # Original calligraphy, no substitution of printed characters.
-    im = np.asarray(Image.open(TEX / "馆名.jpg").convert("RGB"), dtype=np.float32)
+    im = np.asarray(Image.open(TEX / "museum-title.jpg").convert("RGB"), dtype=np.float32)
     mask = np.uint8((im[:, :, 1] > 162) & (im[:, :, 0] > 185)) * 255
     mask[:, 411:] = 0
     cnt, h = cv2.findContours(mask, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)

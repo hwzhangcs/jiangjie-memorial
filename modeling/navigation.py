@@ -123,7 +123,7 @@ def main():
         cv2.fillPoly(planters, [pixels(poly.exterior.coords)], 255)
     for x, y, r, h in RINGS:
         cv2.circle(planters, tuple(pixels([x, y])), int(G * r), 255, -1)
-    for name, a in polygons_from_glb(OUTPUT / "江姐纪念馆_轻量.glb"):
+    for name, a in polygons_from_glb(OUTPUT / "jiangjie-light.glb"):
         architectural = name.startswith(("01", "02", "03", "04", "09")) or "粉墙" in name
         coverage(wall if architectural else objects, a)
         if name.startswith("13") or name.startswith("03"):
@@ -162,7 +162,7 @@ def main():
         garden=contours(planters),
         base=contours(ground),
     )
-    path = ROOT / "实拍校准" / "漫游范围.json"
+    path = ROOT / "calibration" / "walk.json"
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     visual = np.full((H, W, 3), 237, np.uint8)
     visual[ground > 0] = [200, 210, 220]
@@ -191,8 +191,8 @@ def main():
             1,
             cv2.LINE_AA,
         )
-    (ROOT / "核验").mkdir(exist_ok=True)
-    cv2.imwrite(str(ROOT / "核验/行走连通性.png"), visual)
+    (ROOT / "validation").mkdir(exist_ok=True)
+    cv2.imwrite(str(ROOT / "validation/walk-connectivity.png"), visual)
 
 
 if __name__ == "__main__":

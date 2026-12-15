@@ -13,16 +13,16 @@ def gallery_material(s, i, m, p):
     tex = path.stem if path else p.mat
     if p.mat in ("bolizhaozi", "toumingban"):
         return "展柜玻璃"
-    if i == 1 and path and (TEX / "英烈厅" / path.name).exists():
-        return s.mat("英烈铜褐墙·" + tex, "f4e8e1", TEX / "英烈厅" / path.name, rough=0.75, emit=0.148)
+    if i == 1 and path and (TEX / "martyrs-hall" / path.name).exists():
+        return s.mat("英烈铜褐墙·" + tex, "f4e8e1", TEX / "martyrs-hall" / path.name, rough=0.75, emit=0.148)
     if "zi0" in tex or tex in ["zi1", "zi2", "zi3", "zi4", "zi5", "zi6", "zi7"]:
         return s.mat(
             f"展字{i}·{tex}", "fffdf5", path, rough=0.78, emit=0.479, alpha=0.269 if "alpha" in m else None
         )
     if not path:
         return s.mat(f"构件{i}·{tex}", m.get("c", "cccccc"), opacity=m.get("opacity", 1))
-    if i == 3 and (TEX / "内厅" / path.name).is_file():
-        return s.mat(f"铜褐展墙·{tex}", "f6eee5", TEX / "内厅" / path.name, rough=0.69, emit=0.189)
+    if i == 3 and (TEX / "interior" / path.name).is_file():
+        return s.mat(f"铜褐展墙·{tex}", "f6eee5", TEX / "interior" / path.name, rough=0.69, emit=0.189)
     if tex.startswith("tv"):
         return s.mat("影像·" + tex, "ffffff", path, rough=0.2, emit=0.53)
     if i == 1 and "zhonghua" in tex:
@@ -216,8 +216,8 @@ def paper_cases(s, tex):
 def projection(s, p):
     # Projection panels use stills from the playable video tracks. The pierced
     # edges of the two archways remain the original mesh.
-    im = TEX / "内厅" / "校史漫反射.jpg"
-    stage = TEX / "内厅" / "舞台漫反射.jpg"
+    im = TEX / "interior" / "history-diffuse.jpg"
+    stage = TEX / "interior" / "stage-diffuse.jpg"
     m = s.mat("投影 · 校史影像", "fefcf7", im, rough=0.7, emit=0.31)
     q = s.mat("投影 · 舞台剧照", "f8f5e9", stage, rough=0.69, emit=0.541)
     v = p.v[p.f]
@@ -347,7 +347,7 @@ def memorial_room(s, light=False):
             s.set("11 江姐纪念展厅/图文展板")
             p.emit(s, "展柜玻璃", "展板有机玻璃")
             continue
-        if tex and (TEX / "内厅" / tex.name).exists():
+        if tex and (TEX / "interior" / tex.name).exists():
             s.set("11 江姐纪念展厅/墙裙与展墙")
             p.emit(s, gallery_material(s, 3, mt, p), "编年展墙 · " + t)
             trim(s, p, "主厅", 2.937)

@@ -2,7 +2,7 @@
 
 from meshlib import *
 
-sys.path.insert(0, str(ROOT / "工具"))
+sys.path.insert(0, str(ROOT / "tools"))
 from unpack import names
 from dataclasses import dataclass
 

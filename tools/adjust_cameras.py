@@ -7,7 +7,7 @@ Use only the static architecture, scene exhibits and fixed type as landmarks.
 from pathlib import Path
 import json, sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "建模"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "modeling"))
 from meshlib import *
 from scipy.optimize import least_squares
 from embreex.rtcore_scene import EmbreeScene
@@ -246,5 +246,5 @@ def evaluate():
 
 
 if __name__ == "__main__":
-    scene, mesh = surfaces(OUTPUT / "江姐纪念馆_轻量.glb")
+    scene, mesh = surfaces(OUTPUT / "jiangjie-light.glb")
     (WORK / "visestimate.json").write_text(json.dumps(evaluate(), ensure_ascii=False, indent=2))

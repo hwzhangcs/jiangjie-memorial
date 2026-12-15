@@ -5,14 +5,14 @@ Lossless native pixel crops whenever the island is axis aligned. No video input.
 from pathlib import Path
 import sys, json, math
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "建模"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "modeling"))
 from source import *
 from PIL import ImageOps
 import cv2
 
 cv2.setNumThreads(3)
-data = ROOT / "读展资源"
-output = data / "原字版"
+data = ROOT / "exhibits"
+output = data / "original-panels"
 output.mkdir(exist_ok=True, parents=True)
 tmp = WORK / "glyphs"
 tmp.mkdir(exist_ok=True, parents=True)
@@ -131,7 +131,7 @@ def build():
                     original=str(tex.relative_to(ROOT)),
                 )
                 panels.append(rec)
-    (data / "字版索引.json").write_text(json.dumps(panels, ensure_ascii=False, indent=1))
+    (data / "panels.json").write_text(json.dumps(panels, ensure_ascii=False, indent=1))
     print(
         len(panels),
         "boards",

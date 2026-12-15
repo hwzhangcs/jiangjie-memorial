@@ -52,9 +52,9 @@ def undergrowth(s, rng, light):
 
 
 def leaf_materials(s):
-    s.mat("沿阶草丛", "eee7df", TEX / "沿阶草丛.png", rough=0.94, alpha=0.31, emit=0.18)
+    s.mat("沿阶草丛", "eee7df", TEX / "mondo-grass.png", rough=0.94, alpha=0.31, emit=0.18)
     for name, c in [("桂叶", "f3eae6"), ("皂荚叶", "d6dfe8")]:
-        s.mat(name, c, TEX / "庭院枝叶.png", rough=0.94, alpha=0.32, emit=0.23)
+        s.mat(name, c, TEX / "courtyard-foliage.png", rough=0.94, alpha=0.32, emit=0.23)
     s.mat("竹叶", "839a53", rough=0.67, emit=0.139)
     s.mat("淡树皮", "c5c9ba", TEX / "chinese_hackberry_bark_Diffuse.jpg", rough=0.88)
 

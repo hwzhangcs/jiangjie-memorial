@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 
 root = Path(__file__).resolve().parents[1]
-src = root / "线上馆原始素材/site/models"
-names = ["", "01_川大英烈事迹展厅", "02_景观院落", "03_江姐纪念展厅", "04_女生寝室"]
+src = root / "museum-assets/site/models"
+names = ["", "01_martyrs-hall", "02_courtyard", "03_jiangjie-hall", "04_dormitory"]
 
 
 def decoded(f):
@@ -60,7 +60,7 @@ def meshstats(i, obj):
 def unpack(i, link=True):
     obj, mtl = parse(i)
     name = names[i]
-    folder = root / "原馆可编辑模型/OBJ" / name
+    folder = root / "source-models/OBJ" / name
     folder.mkdir(exist_ok=True, parents=True)
     obj = re.sub(r"(?m)^mtllib .+", "scene.mtl", obj.replace("\r", ""))
     (folder / "scene.obj").write_text(obj)

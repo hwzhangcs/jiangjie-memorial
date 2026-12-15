@@ -80,5 +80,5 @@ def atlas(name, grass=False):
 
 if __name__ == "__main__":
     TEX.mkdir(exist_ok=True)
-    atlas("沿阶草丛.png", True)
-    atlas("庭院枝叶.png")
+    atlas("mondo-grass.png", True)
+    atlas("courtyard-foliage.png")

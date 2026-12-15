@@ -111,7 +111,7 @@ def finish(s):
         ("门匾底", "75342b", 0.47, 0, 0.025),
     ]:
         wood = m in ("明漆木", "楹联木", "门匾底")
-        s.mat(m, c, TEX / "榆木.jpg" if wood else None, rough=r, metal=met, emit=e)
+        s.mat(m, c, TEX / "elm.jpg" if wood else None, rough=r, metal=met, emit=e)
 
 
 def plaque(s, name, mat, w, h, t, curve=0.006):
@@ -303,7 +303,7 @@ def drawn_text(s, mask, tag, mat, c, w, h, depth, compact=False, low=0.7):
 def title_seal(s):
     finish(s)
     # Old title signature from qianmenVRay, retained as an outline alone.
-    im = np.asarray(Image.open(TEX / "馆名.jpg").convert("RGB"), dtype=float)
+    im = np.asarray(Image.open(TEX / "museum-title.jpg").convert("RGB"), dtype=float)
     red = (im[:, :, 0] - im[:, :, 1] > 78) & (im[:, :, 0] > 149)
     red[:, :425] = False
     drawn_text(s, red, "原匾题款", "落款红", (0, -0.0508, 0), 2.138, 0.709, 0.0031, False, 0.52)
@@ -436,7 +436,7 @@ def hall_column(s, at, compact):
     # upper part of the vertical title is reconstructed from the entrance.
     finish(s)
     name = "四川大学革命英烈事迹陈列馆"
-    s.mat("紫檀漆", "462634", TEX / "新髹漆.jpg", rough=0.332, emit=0.071)
+    s.mat("紫檀漆", "462634", TEX / "fresh-lacquer.jpg", rough=0.332, emit=0.071)
     with local(s, at, group="英烈馆柱牌 · 据正门题名补全"):
         w, h = 0.238, 2.034
         shape = plaque(s, "紫檀柱匾", "紫檀漆", w, h, 0.041, 0.009)

@@ -32,9 +32,9 @@ def finishes():
     grain = clouds(418, 14) * 0.72 + clouds(182, 7) * 0.53 + clouds(71, 3) * 0.32
     fine = rng.normal(0, 1, (N, N))
     wood = 7.2 * grain + 6.2 * rings + 9.2 * clouds(32, 3) + 4.1 * clouds(13, 4) + fine * 2.42
-    save("榆木", 219 + wood)
-    save("新髹漆", 201 + wood * 0.517)
-    normal("榆木", wood, 0.0091)
+    save("elm", 219 + wood)
+    save("fresh-lacquer", 201 + wood * 0.517)
+    normal("elm", wood, 0.0091)
     # Course dimensions are chosen to match the two-metre texture repeat.
     lines = 30
     cols = 9
@@ -48,9 +48,9 @@ def finishes():
     edge = np.sin(depth * 1.571)
     arr = 161 + group * 11.8 + 6.41 * n + 4.4 * clouds(153) + fine * 4.79
     mortar = 189 + 5.434 * clouds(118) + fine * 4.31
-    save("清水青砖", arr * edge + mortar * (1 - edge) + 6 * np.gradient(edge, axis=0))
-    normal("清水青砖", edge * 1.842 + fine * 0.042 + n * 0.306 + 0.1 * clouds(135))
-    save("清石", 188 + 6.38 * n + 4.29 * clouds(41) + 2.9 * clouds(186) + fine * 4.59)
+    save("grey-brick", arr * edge + mortar * (1 - edge) + 6 * np.gradient(edge, axis=0))
+    normal("grey-brick", edge * 1.842 + fine * 0.042 + n * 0.306 + 0.1 * clouds(135))
+    save("stone-paving", 188 + 6.38 * n + 4.29 * clouds(41) + 2.9 * clouds(186) + fine * 4.59)
 
 
 if __name__ == "__main__":

@@ -7,19 +7,19 @@ of the old geometry, allowing one caption to be revised at a time.
 from meshlib import *
 from functools import lru_cache
 
-DATA = ROOT / "读展资源"
-OUT = TEX / "字版原尺寸"
+DATA = ROOT / "exhibits"
+OUT = TEX / "panel-atlases"
 MARGIN = 6
 EDGE = 2048
 
 
 def data():
-    return [a for a in json.loads((DATA / "字版索引.json").read_text()) if a["id"] != "J90"]
+    return [a for a in json.loads((DATA / "panels.json").read_text()) if a["id"] != "J90"]
 
 
 def artwork(rec):
-    new = DATA / "重排字版" / (rec["id"] + ".png")
-    return new if new.exists() else DATA / "原字版" / (rec["id"] + ".png")
+    new = DATA / "typeset-panels" / (rec["id"] + ".png")
+    return new if new.exists() else DATA / "original-panels" / (rec["id"] + ".png")
 
 
 def pack():
@@ -76,7 +76,7 @@ def pack():
     for i, (sheet, rows) in enumerate(sheets):
         height = rows[-1][1] + rows[-1][2]
         width = max(row[0] for row in rows)
-        filename = f"原展字版{i + 1:02d}.png"
+        filename = f"atlas-{i + 1:02d}.png"
         page = sheet.crop((0, 0, width, height))
         page.save(OUT / filename, compress_level=7)
         for code, r in result.items():
@@ -84,14 +84,14 @@ def pack():
                 continue
             r.update(file=filename, shape=[width, height])
     assert len(result) == 157 and "J90" not in result
-    (OUT / "版面.json").write_text(json.dumps(result, ensure_ascii=False, indent=1))
+    (OUT / "layout.json").write_text(json.dumps(result, ensure_ascii=False, indent=1))
     print("Native panel atlases", len(sheets), "panels", len(result))
     return result
 
 
 @lru_cache(None)
 def find():
-    dest = OUT / "版面.json"
+    dest = OUT / "layout.json"
     records = data()
     index = {} if not dest.exists() else json.loads(dest.read_text())
     if (

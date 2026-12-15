@@ -166,7 +166,7 @@ def papers(s, p, texture, light):
     from stories import assets
 
     assert texture.name == "Object016VRayCompleteMap.jpg"
-    mat = s.mat("原馆书报印迹", "f3eee1", assets() / "读书会报刊.png", rough=0.76, metal=0.073, emit=0.05)
+    mat = s.mat("原馆书报印迹", "f3eee1", assets() / "reading-group-newspapers.png", rough=0.76, metal=0.073, emit=0.05)
     s.mat("书芯", "dacbb4", rough=0.73)
     s.mat("报刊压痕", "8b7763", rough=0.71)
     with local(s, group="桌面报刊"):

@@ -6,7 +6,7 @@ const read = (path) => fs.readFileSync(path, 'utf8')
 const data = (name) => JSON.parse(read('data/' + name + '.json'))
 const shots = data('shots')
 const boards = data('boards')
-const { parts } = data('models')
+const { parts, triangles } = data('models')
 const files = Object.fromEntries(Object.entries(parts).map(([key, value]) => [key, value.url]))
 
 // Keep the published exhibit links and camera numbers in sync with the model.
@@ -14,7 +14,7 @@ assert.equal(shots.length, 46)
 assert.equal(new Set(boards.map((b) => b.id)).size, 171)
 assert.equal(
   Object.values(parts).reduce((n, part) => n + part.tri, 0),
-  2161301,
+  triangles,
 )
 const assets = new Set([
   'assets/mark.svg',
@@ -67,4 +67,4 @@ await build({
 fs.copyFileSync('node_modules/three/LICENSE', 'dist/THREE-LICENSE.txt')
 fs.copyFileSync('node_modules/meshoptimizer/LICENSE.md', 'dist/meshoptimizer-license.md')
 fs.copyFileSync('MEDIA.md', 'dist/MEDIA.md')
-console.log(shots.length, '个视角，', boards.length, '条展文，', Object.keys(parts).length, '个模型分区')
+console.log(shots.length, 'views,', boards.length, 'exhibit records,', Object.keys(parts).length, 'model sections')

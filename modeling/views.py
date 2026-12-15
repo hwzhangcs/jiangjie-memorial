@@ -56,11 +56,11 @@ views = [
 
 def getviews():
     return [
-        dict(id=i, title=name, eye=eye, target=target, fov=fov, pano=pano, path=f"效果图/{i:02d} {name}.jpg")
+        dict(id=i, title=name, eye=eye, target=target, fov=fov, pano=pano, path=f"renders/view-{i:02d}.jpg")
         for i, (name, eye, target, fov, pano) in enumerate(views, 1)
     ]
 
 
 if __name__ == "__main__":
-    (root / "实拍校准").mkdir(exist_ok=True)
-    (root / "实拍校准" / "导览点.json").write_text(json.dumps(getviews(), ensure_ascii=False, indent=2))
+    (root / "calibration").mkdir(exist_ok=True)
+    (root / "calibration" / "shots.json").write_text(json.dumps(getviews(), ensure_ascii=False, indent=2))

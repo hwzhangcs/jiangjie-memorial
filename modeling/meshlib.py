@@ -10,10 +10,10 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / ".work"
-TEX = ROOT / "建模" / "材质"
-BASE = ROOT / "线上馆原始素材" / "site" / "models"
-SRC = ROOT / "原馆可编辑模型"
-OUTPUT = ROOT / "深化模型"
+TEX = ROOT / "modeling" / "textures"
+BASE = ROOT / "museum-assets" / "site" / "models"
+SRC = ROOT / "source-models"
+OUTPUT = ROOT / "models"
 
 
 def normalize(v):
@@ -391,7 +391,7 @@ class GLB:
             raw = p.read_bytes()
             if (
                 self.compact
-                and p.parent.name not in ("字版原尺寸", "浮雕题记")
+                and p.parent.name not in ("panel-atlases", "relief-inscriptions")
                 and p.suffix.lower() in (".jpg", ".png", ".jpeg")
             ):
                 with Image.open(p) as im:
@@ -410,9 +410,12 @@ class GLB:
                             "yinglie",
                             "立像",
                             "山墙",
+                            "gable-scene",
+                            "relief-",
+                            "east-wall-relief",
                             "hongqiang",
                         )
-                    ) or p.parent.name in ["英烈厅", "内厅", "展字"]
+                    ) or p.parent.name in ["martyrs-hall", "interior", "lettering"]
                     edge = 1536 if istext else 1024
                     if self.compact == "web" and not istext:
                         edge = 768

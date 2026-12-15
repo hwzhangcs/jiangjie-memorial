@@ -11,7 +11,7 @@ const source = (n) =>
     : '<a target="_blank" rel="noopener" href="' + sources[n][1] + '">' + sources[n][0] + ' ↗</a>'
 const types = ['全部', '院落故事', '史料摘编', '三维空间']
 const rooms = ['', '川大英烈事迹展厅', '景观院落', '江姐纪念展厅', '女生寝室']
-// 类型、题名、时间或地点、图片、说明、来源、关联空间、下一条
+// Type, title, date or place, image, description, source, room, next record
 const records = [
   [
     1,

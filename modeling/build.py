@@ -60,5 +60,5 @@ if __name__ == "__main__":
         from occlusion import bake
 
         bake(s)
-    file = args.output or OUTPUT / ("江姐纪念馆_轻量.glb" if args.web else "江姐纪念馆_深化.glb")
+    file = args.output or OUTPUT / ("jiangjie-light.glb" if args.web else "jiangjie.glb")
     s.save(file, compact="web" if args.web else False)

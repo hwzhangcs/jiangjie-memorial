@@ -1,23 +1,25 @@
-# 馆内影像使用说明
+# Media and model rights
 
-[下载馆内影像](https://github.com/hwzhangcs/jiangjie-memorial/releases/tag/media-v1)
+## Museum films
 
-这五段 MP4 来自四川大学江姐纪念馆线上馆。本项目经授权公开分发，保留原文件内容。影像及其中的画面、声音等权利归各自权利人所有，**不适用本仓库的 MIT 许可证**。本次发布不另行授予改编、转载或商业使用许可。如需另作使用，请向相应权利人确认授权。
+[Download the five original MP4 files and checksums](https://github.com/hwzhangcs/jiangjie-memorial/releases/tag/media-v1)
 
-| 文件 | 内容 | 时长 |
+These films come from the online Jiangjie Memorial at Sichuan University and are distributed here with permission. The original rights holders retain their rights to the footage, sound and other material. The MIT license does not cover these films. This release grants no additional permission to adapt, redistribute or commercially exploit them. Contact the relevant rights holders before further use.
+
+| File | Subject | Duration |
 | --- | --- | --- |
-| vd002.mp4 | 馆内展映 02 | 06:12 |
-| vd003.mp4 | 馆内展映 03 | 04:46 |
-| 1.mp4 | 杨闇公 | 01:38 |
-| 2.mp4 | 刘伯坚 | 18:55 |
-| 3.mp4 | 林学逋 | 36:20 |
+| vd002.mp4 | Museum screening 02 | 06:12 |
+| vd003.mp4 | Museum screening 03 | 04:46 |
+| 1.mp4 | Yang Angong | 01:38 |
+| 2.mp4 | Liu Bojian | 18:55 |
+| 3.mp4 | Lin Xuebu | 36:20 |
 
-将五段原片和 SHA256SUMS 下载到同一目录，可用 `shasum -a 256 -c SHA256SUMS` 核对文件。
+Save the original files and `SHA256SUMS` in one directory. Run `shasum -a 256 -c SHA256SUMS` there to verify the downloads.
 
-## 模型和网页
+## Models and website
 
-[下载深化 GLB、Blender 工程与静态网站](https://github.com/hwzhangcs/jiangjie-memorial/releases/tag/v1.0.0)
+[Download the full GLB, editable Blender project and static website](https://github.com/hwzhangcs/jiangjie-memorial/releases/tag/v1.0.0)
 
-项目经授权随模型和网页发布馆内展陈。原馆几何、展品、照片、字版、题字、展文、纹理以及由这些内容制作的网页资源，权利归各自权利人所有。代码的 MIT 许可不覆盖这些资料或本项目的模型文件。模型中的附加材质和照明环境有来自 Poly Haven 的 CC0 素材。Three.js 和 meshoptimizer 的许可文件随静态站点分发。
+The original museum geometry, exhibits, photographs, panels, inscriptions, text, textures and derived website assets are distributed with permission. Their respective owners retain their rights. The code license excludes the models and these materials. Additional textures and environment lighting include CC0 assets from Poly Haven. The website distribution includes the Three.js and meshoptimizer licenses.
 
-三维空间依据线上馆、现场影像与校准资料重建。部分家具、植被、雕塑细节与遮挡区域为表现性补建。档案内容可参阅[四川大学新闻网](https://news.scu.edu.cn/info/1146/27352.htm)和[四川大学档案馆](https://archives.scu.edu.cn/info/1015/3604.htm)。本项目是学生实践作品，不能用作实测图纸或档案原件。
+The reconstruction draws on the online museum, field imagery and camera calibration data. Some furniture, vegetation, sculptural details and obscured areas are interpretive. The project is a student study. Consult the [university news service](https://news.scu.edu.cn/info/1146/27352.htm) and [Sichuan University Archives](https://archives.scu.edu.cn/info/1015/3604.htm) for historical context.

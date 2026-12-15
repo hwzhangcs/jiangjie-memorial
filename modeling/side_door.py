@@ -11,14 +11,14 @@ def woodwork(s, w, light):
     oak = s.mat(
         "琥珀木",
         "b57c47",
-        TEX / "榆木.jpg",
-        normal=TEX / "榆木_nor_gl.jpg",
+        TEX / "elm.jpg",
+        normal=TEX / "elm_nor_gl.jpg",
         normal_scale=0.273,
         rough=0.442,
         metal=0.052,
     )
-    edge = s.mat("木线亮面", "cd9967", TEX / "榆木.jpg", rough=0.345)
-    trim = s.mat("门板阴线", "64412a", TEX / "榆木.jpg", rough=0.54)
+    edge = s.mat("木线亮面", "cd9967", TEX / "elm.jpg", rough=0.345)
+    trim = s.mat("门板阴线", "64412a", TEX / "elm.jpg", rough=0.54)
     glass = s.mat("门心清玻", "384348", rough=0.204, metal=0.321)
     steel = s.mat("拉丝锁面", "82786d", rough=0.381, metal=0.626)
     bronze = s.mat("锁把", "c3b399", rough=0.304, metal=0.776)
