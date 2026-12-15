@@ -2,7 +2,7 @@
 
 Explore the courtyard, exhibition halls and former student dormitory associated with Jiang Zhujun (Jiangjie). The Chinese-language archive connects 12 stories with a student timeline, 171 searchable exhibit records and 46 viewpoints. Select a record to move directly to its location in the 3D reconstruction.
 
-[Blender project](https://github.com/hwzhangcs/jiangjie-memorial/releases/download/v1.0.0/jiangjie.blend) · [Full GLB](https://github.com/hwzhangcs/jiangjie-memorial/releases/download/v1.0.0/jiangjie.glb) · [Static website](https://github.com/hwzhangcs/jiangjie-memorial/releases/download/v1.0.0/site.zip) · [Five museum films](https://github.com/hwzhangcs/jiangjie-memorial/releases/tag/media-v1)
+[Blender project](https://github.com/hwzhangcs/jiangjie-memorial/releases/download/models-v1.1.0/jiangjie.blend) · [Full GLB](https://github.com/hwzhangcs/jiangjie-memorial/releases/download/models-v1.1.0/jiangjie.glb) · [Static website](https://github.com/hwzhangcs/jiangjie-memorial/releases/download/v1.1.0/site.zip) · [Five museum films](https://github.com/hwzhangcs/jiangjie-memorial/releases/tag/media-v1)
 
 ![The courtyard statue and exhibition hall](public/images/3.webp)
 
@@ -27,7 +27,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open `jiangjie.blend` in Blender 4.5 to edit 14 scene collections. The file contains 46 cameras, 108 lights, 157 individual exhibit panels and 102 packed images. Camera 03 looks toward the statue. Camera 01 gives an overview, and camera 21 is intended for a cutaway.
 
-For other 3D tools, use `jiangjie.glb`. The web build splits its 2,161,301 triangles into ten sections and shares compressed textures across them. To regenerate those sections, place the downloaded file at `release/jiangjie.glb` and run the following commands. Keep the original numbered group hierarchy when editing.
+For other 3D tools, use `jiangjie.glb`. The web build splits its 2,164,903 triangles into ten sections and shares compressed textures across them. To regenerate those sections, place the downloaded file at `release/jiangjie.glb` and run the following commands. Keep the original numbered group hierarchy when editing.
 
 ```sh
 npm run models
@@ -46,7 +46,7 @@ npm run build
 
 The Python scripts work in metres with Z up and export glTF with Y up. Rebuilding from raw inputs requires [Python dependencies](requirements.txt), source OBJ files in `source-models/OBJ/`, textures in `modeling/textures/`, panel data in `exhibits/` and suitable Chinese fonts. These production inputs are separate from the public repository. With those inputs available, `python modeling/build.py` generates `models/jiangjie.glb`. The Blender scripts also require Blender's Python environment.
 
-The current Python source includes additional side-door hardware. Building from the production inputs yields 2,166,365 triangles. To package this variant without replacing the original release file, run `npm run models -- models/jiangjie.glb` followed by `npm run build`. Both commands update local website assets. Run `npm run models` with the original release GLB and rebuild to restore the published layout.
+The published files include the detailed side door and hardware. The raw Python build produces 2,166,365 triangles before cleanup. The release removes 1,462 identical faces and losslessly optimizes texture storage. Use the release GLB to reproduce the published web sections. For a custom build, run `npm run models -- models/jiangjie.glb` and then `npm run build`.
 
 Chinese text is preserved for the visitor interface, historical records and scene labels used to locate exhibits.
 

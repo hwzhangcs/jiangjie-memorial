@@ -18,7 +18,7 @@ Save the original files and `SHA256SUMS` in one directory. Run `shasum -a 256 -c
 
 ## Models and website
 
-[Download the full GLB, editable Blender project and static website](https://github.com/hwzhangcs/jiangjie-memorial/releases/tag/v1.0.0)
+[Download the models](https://github.com/hwzhangcs/jiangjie-memorial/releases/tag/models-v1.1.0) · [Download the static website](https://github.com/hwzhangcs/jiangjie-memorial/releases/tag/v1.1.0)
 
 The original museum geometry, exhibits, photographs, panels, inscriptions, text, textures and derived website assets are distributed with permission. Their respective owners retain their rights. The code license excludes the models and these materials. Additional textures and environment lighting include CC0 assets from Poly Haven. The website distribution includes the Three.js and meshoptimizer licenses.
 

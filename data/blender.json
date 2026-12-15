@@ -1,6 +1,6 @@
 {
-  "meshes": 971,
-  "materials": 190,
+  "meshes": 991,
+  "materials": 196,
   "lights": 108,
   "cameras": 46,
   "defaultView": "03  院中立像",
@@ -29,7 +29,7 @@
   "broken": [],
   "traces": [],
   "expectedImages": 102,
-  "expectedMeshes": 971,
+  "expectedMeshes": 991,
   "expectedBoards": 157,
   "boards": 157,
   "ok": true

@@ -85,7 +85,7 @@ for (const [key, ids] of Object.entries(groups)) {
       image = data.subarray(v.byteOffset || 0, (v.byteOffset || 0) + v.byteLength)
     const id = hash(image)
     if (!cache.has(id)) {
-      const special = /字版|展板|铭牌|牌匾/.test(pic.name)
+      const special = /字版|展板|铭牌|牌匾|^atlas-/.test(pic.name)
       const side = special ? 2048 : 1536
       const webp = await sharp(image)
         .resize(side, side, { fit: 'inside', withoutEnlargement: true })

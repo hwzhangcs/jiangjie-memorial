@@ -1,9 +1,9 @@
 {
-  "source": "dd47faec9c3a426a8414777345a7f099eb4023fb6a1efb3fed5f3ab702a02731",
-  "triangles": 2161301,
+  "source": "8f44d49de1447f0148c819b2c6904747d8cb1260bc441be5d04bfad37c3a6ba7",
+  "triangles": 2164903,
   "parts": {
     "court": {
-      "url": "court-5922ea1a1360527b.glb",
+      "url": "court-06a04d4f90857cca.glb",
       "textures": [
         "d443e0ab5c3fc4f2.webp",
         "437dea03e537226c.webp",
@@ -107,10 +107,10 @@
         "151febc513b14116.webp",
         "cea830ebd5bd99ee.webp"
       ],
-      "tri": 1110845
+      "tri": 1114553
     },
     "walls": {
-      "url": "walls-5494afa9e8d8c4b8.glb",
+      "url": "walls-58d895c9bfba8340.glb",
       "textures": [
         "d443e0ab5c3fc4f2.webp",
         "437dea03e537226c.webp",
@@ -214,7 +214,7 @@
         "151febc513b14116.webp",
         "cea830ebd5bd99ee.webp"
       ],
-      "tri": 84480
+      "tri": 84420
     },
     "grounds": {
       "url": "grounds-c9a298f133de1460.glb",
@@ -752,7 +752,7 @@
       "tri": 21276
     },
     "story": {
-      "url": "story-6fdb4a8919d2f39d.glb",
+      "url": "story-2ce97ac56053e317.glb",
       "textures": [
         "d443e0ab5c3fc4f2.webp",
         "437dea03e537226c.webp",
@@ -856,10 +856,10 @@
         "151febc513b14116.webp",
         "cea830ebd5bd99ee.webp"
       ],
-      "tri": 70902
+      "tri": 70892
     },
     "heroes": {
-      "url": "heroes-e89b3cf3825c9e6c.glb",
+      "url": "heroes-ef88b05fb482a7e4.glb",
       "textures": [
         "d443e0ab5c3fc4f2.webp",
         "437dea03e537226c.webp",
@@ -963,7 +963,7 @@
         "151febc513b14116.webp",
         "cea830ebd5bd99ee.webp"
       ],
-      "tri": 35096
+      "tri": 35060
     },
     "dorm": {
       "url": "dorm-a370dcbb4dd6f164.glb",
